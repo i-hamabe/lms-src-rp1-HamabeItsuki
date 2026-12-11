@@ -1,6 +1,7 @@
 package jp.co.sss.lms.service;
 
 import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -71,6 +72,38 @@ public class StudentAttendanceService {
 		}
 
 		return attendanceManagementDtoList;
+	}
+
+	/**
+	 * 過去日の勤怠未入力チェック
+	 * 
+	 * @param attendanceManagementDtoList 勤怠管理画面用DTOリスト
+	 * @return 過去日に未入力がある場合true
+	 */
+	public boolean hasPastAttendanceEmpty(
+			List<AttendanceManagementDto> attendanceManagementDtoList) {
+
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
+		String today = sdf.format(new Date());
+
+		for (AttendanceManagementDto dto : attendanceManagementDtoList) {
+
+			//欠席ステータスはチェック対象外
+			if (dto.getStatus() != null && dto.getStatus() == 1) {
+				continue;
+			}
+
+			//過去日の勤怠をチェック
+			if (dto.getTrainingDate() != null
+					&& sdf.format(dto.getTrainingDate()).compareTo(today) < 0
+					&& (dto.getTrainingStartTime() == null
+							|| dto.getTrainingStartTime().isEmpty()
+							|| dto.getTrainingEndTime() == null
+							|| dto.getTrainingEndTime().isEmpty())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

@@ -47,6 +47,14 @@ public class AttendanceController {
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
 
+		//過去日の未入力チェック
+		boolean pastAttendanceEmpty = studentAttendanceService
+				.hasPastAttendanceEmpty(attendanceManagementDtoList);
+
+		System.out.println("過去日未入力チェック結果：" + pastAttendanceEmpty);
+
+		model.addAttribute("pastAttendanceEmpty", pastAttendanceEmpty);
+
 		return "attendance/detail";
 	}
 
