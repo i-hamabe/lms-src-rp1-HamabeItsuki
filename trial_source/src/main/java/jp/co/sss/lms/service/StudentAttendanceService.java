@@ -80,7 +80,7 @@ public class StudentAttendanceService {
 	 * @param attendanceManagementDtoList 勤怠管理画面用DTOリスト
 	 * @return 過去日に未入力がある場合true
 	 */
-	public boolean hasPastAttendanceEmpty(
+	public boolean notEnterCheck(
 			List<AttendanceManagementDto> attendanceManagementDtoList) {
 
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");

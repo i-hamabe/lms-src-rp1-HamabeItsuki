@@ -49,7 +49,7 @@ public class AttendanceController {
 
 		//過去日の未入力チェック
 		boolean pastAttendanceEmpty = studentAttendanceService
-				.hasPastAttendanceEmpty(attendanceManagementDtoList);
+				.notEnterCheck(attendanceManagementDtoList);
 
 		System.out.println("過去日未入力チェック結果：" + pastAttendanceEmpty);
 
