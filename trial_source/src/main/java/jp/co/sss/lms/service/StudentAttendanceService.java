@@ -74,6 +74,23 @@ public class StudentAttendanceService {
 	}
 
 	/**
+	 * 過去日の勤怠未入力チェック
+	 *
+	 * @return 過去日に未入力がある場合true
+	 */
+	public boolean notEnterCheck() {
+	    // 現在日付を年月日だけに変換
+	    java.sql.Date trainingDate = new java.sql.Date(new Date().getTime());
+
+	    Integer notEnterCount = tStudentAttendanceMapper.notEnterCount(
+	            loginUserDto.getLmsUserId(),
+	            Constants.DB_FLG_FALSE,
+	            trainingDate);
+
+	    return notEnterCount != null && notEnterCount > 0;
+	}
+
+	/**
 	 * 出退勤更新前のチェック
 	 * 
 	 * @param attendanceType
