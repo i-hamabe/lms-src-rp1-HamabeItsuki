@@ -28,6 +28,8 @@ import jp.co.sss.lms.util.TrainingTime;
  * 勤怠情報（受講生入力）サービス
  * 
  * @author 東京ITスクール
+ * @author 濱邊
+ * Task.25
  */
 @Service
 public class StudentAttendanceService {
@@ -76,19 +78,24 @@ public class StudentAttendanceService {
 
 	/**
 	 * 過去日の勤怠未入力チェック
+	 * 
+	 * Task.25 過去日の勤怠未入力チェック
 	 *
 	 * @return 過去日に未入力がある場合true
 	 */
+
+	// 濱邊樹 - Task.25
 	public boolean notEnterCheck() {
-	    // 現在日付を年月日だけに変換
-	    java.sql.Date trainingDate = new java.sql.Date(new Date().getTime());
+		
+		// 現在日付を年月日だけに変換
+		java.sql.Date trainingDate = new java.sql.Date(new Date().getTime());
 
-	    Integer notEnterCount = tStudentAttendanceMapper.notEnterCount(
-	            loginUserDto.getLmsUserId(),
-	            Constants.DB_FLG_FALSE,
-	            trainingDate);
+		Integer notEnterCount = tStudentAttendanceMapper.notEnterCount(
+				loginUserDto.getLmsUserId(),
+				Constants.DB_FLG_FALSE,
+				trainingDate);
 
-	    return notEnterCount != null && notEnterCount > 0;
+		return notEnterCount != null && notEnterCount > 0;
 	}
 
 	/**

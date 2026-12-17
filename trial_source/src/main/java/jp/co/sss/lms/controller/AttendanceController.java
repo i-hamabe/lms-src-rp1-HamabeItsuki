@@ -20,6 +20,8 @@ import jp.co.sss.lms.util.Constants;
  * 勤怠管理コントローラ
  * 
  * @author 東京ITスクール
+ * @author 濱邊
+ * Task.25
  */
 @Controller
 @RequestMapping("/attendance")
@@ -32,6 +34,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠管理画面 初期表示
+	 * Task.25 過去日の勤怠未入力チェック
 	 * 
 	 * @param lmsUserId
 	 * @param courseId
@@ -47,6 +50,7 @@ public class AttendanceController {
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
 
+		// 濱邊樹 - Task.25
 		// 過去日の未入力チェック
 		boolean pastAttendanceEmpty = studentAttendanceService.notEnterCheck();
 		model.addAttribute("pastAttendanceEmpty", pastAttendanceEmpty);

@@ -13,6 +13,8 @@ import jp.co.sss.lms.entity.TStudentAttendance;
  * 勤怠情報（受講生入力）テーブルマッパー
  * 
  * @author 東京ITスクール
+ * @author 濱邊
+ * Task.25
  */
 @Mapper
 public interface TStudentAttendanceMapper {
@@ -48,11 +50,21 @@ public interface TStudentAttendanceMapper {
 	 */
 	List<AttendanceManagementDto> getAttendanceManagement(@Param("courseId") Integer courseId,
 			@Param("lmsUserId") Integer lmsUserId, @Param("deleteFlg") Short deleteFlg);
-
+	/**
+	 * 過去日の勤怠未入力件数取得
+	 *
+	 * Task.25 過去日の勤怠未入力チェック
+	 *
+	 * @param lmsUserId LMSユーザーID
+	 * @param deleteFlg 削除フラグ
+	 * @param trainingDate 現在日付
+	 * @return 過去日の勤怠未入力件数
+	 */
+	// 濱邊樹 - Task.25
 	Integer notEnterCount(
-	        @Param("lmsUserId") Integer lmsUserId,
-	        @Param("deleteFlg") Short deleteFlg,
-	        @Param("trainingDate") Date trainingDate);
+			@Param("lmsUserId") Integer lmsUserId,
+			@Param("deleteFlg") Short deleteFlg,
+			@Param("trainingDate") Date trainingDate);
 
 	/**
 	 * 勤怠情報（受講生入力）登録
