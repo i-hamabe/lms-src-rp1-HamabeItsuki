@@ -15,6 +15,7 @@ import jp.co.sss.lms.dto.LoginUserDto;
 import jp.co.sss.lms.form.AttendanceForm;
 import jp.co.sss.lms.service.StudentAttendanceService;
 import jp.co.sss.lms.util.Constants;
+import jp.co.sss.lms.util.LoginUserUtil;
 
 /**
  * 勤怠管理コントローラ
@@ -31,6 +32,8 @@ public class AttendanceController {
 	private StudentAttendanceService studentAttendanceService;
 	@Autowired
 	private LoginUserDto loginUserDto;
+	@Autowired
+	private LoginUserUtil loginUserUtil;
 
 	/**
 	 * 勤怠管理画面 初期表示
@@ -51,10 +54,11 @@ public class AttendanceController {
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
 
 		// 濱邊樹 - Task.25
-		// 過去日の未入力チェック
-		boolean pastAttendanceEmpty = studentAttendanceService.notEnterCheck();
-		model.addAttribute("pastAttendanceEmpty", pastAttendanceEmpty);
-
+		// 受講生権限の場合、過去日の未入力チェック
+		if (loginUserUtil.isStudent()) {
+		    boolean pastAttendanceEmpty = studentAttendanceService.notEnterCheck();
+		    model.addAttribute("pastAttendanceEmpty", pastAttendanceEmpty);
+		}
 		return "attendance/detail";
 	}
 

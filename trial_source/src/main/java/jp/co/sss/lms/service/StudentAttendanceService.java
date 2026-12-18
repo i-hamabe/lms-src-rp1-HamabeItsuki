@@ -85,7 +85,7 @@ public class StudentAttendanceService {
 	 */
 
 	// 濱邊樹 - Task.25
-	public boolean notEnterCheck() {
+	public Boolean notEnterCheck() {
 		
 		// 現在日付を年月日だけに変換
 		java.sql.Date trainingDate = new java.sql.Date(new Date().getTime());
