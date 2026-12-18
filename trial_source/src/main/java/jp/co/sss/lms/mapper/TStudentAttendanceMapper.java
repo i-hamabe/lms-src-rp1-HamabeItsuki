@@ -55,12 +55,12 @@ public interface TStudentAttendanceMapper {
 	 *
 	 * Task.25 過去日の勤怠未入力チェック
 	 *
+	 * @author 濱邊樹 - Task.25
 	 * @param lmsUserId LMSユーザーID
 	 * @param deleteFlg 削除フラグ
 	 * @param trainingDate 現在日付
 	 * @return 過去日の勤怠未入力件数
 	 */
-	// 濱邊樹 - Task.25
 	Integer notEnterCount(
 			@Param("lmsUserId") Integer lmsUserId,
 			@Param("deleteFlg") Short deleteFlg,

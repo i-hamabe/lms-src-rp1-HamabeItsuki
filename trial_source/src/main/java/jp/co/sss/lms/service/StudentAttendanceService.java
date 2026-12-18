@@ -1,6 +1,7 @@
 package jp.co.sss.lms.service;
 
 import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.LinkedHashMap;
@@ -81,17 +82,18 @@ public class StudentAttendanceService {
 	 * 
 	 * Task.25 過去日の勤怠未入力チェック
 	 *
+	 * @author 濱邊樹 - Task.25
 	 * @return 過去日に未入力がある場合true
 	 */
 
-	// 濱邊樹 - Task.25
 	public Boolean notEnterCheck() {
-		
-		// 現在日付を年月日だけに変換
-		java.sql.Date trainingDate = new java.sql.Date(new Date().getTime());
+		// 日付フォーマットを設定
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy/MM/dd");
+		// 現在日付を取得	    
+		Date trainingDate = dateUtil.stringToDate(simpleDateFormat.format(new Date()), "yyyy/MM/dd");
 
 		Integer notEnterCount = tStudentAttendanceMapper.notEnterCount(
-				loginUserDto.getLmsUserId(),
+				loginUserUtil.getLoginUserDto().getLmsUserId(),
 				Constants.DB_FLG_FALSE,
 				trainingDate);
 
