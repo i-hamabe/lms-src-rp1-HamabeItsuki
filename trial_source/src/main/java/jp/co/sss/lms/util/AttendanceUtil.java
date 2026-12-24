@@ -132,9 +132,11 @@ public class AttendanceUtil {
 		return map;
 	}
 
+	// 濱邊樹 - Task.27
 	/**
 	 * 時間プルダウン用マップ取得
 	 *
+	 * @author 濱邊樹 - Task.27
 	 * @return 時間プルダウン用マップ
 	 */
 	public LinkedHashMap<Integer, String> getHourMap() {
@@ -148,9 +150,11 @@ public class AttendanceUtil {
 	    return hourMap;
 	}
 
+	// 濱邊樹 - Task.27
 	/**
 	 * 分プルダウン用マップ取得
 	 *
+	 * @author 濱邊樹 - Task.27
 	 * @return 分プルダウン用マップ
 	 */
 	public LinkedHashMap<Integer, String> getMinuteMap() {

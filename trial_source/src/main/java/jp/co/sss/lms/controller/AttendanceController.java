@@ -134,7 +134,8 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠情報直接変更画面 『更新』ボタン押下
-	 * 
+	 *
+	 * @author 濱邊樹 - Task.27
 	 * @param attendanceForm
 	 * @param model
 	 * @param result
@@ -144,10 +145,16 @@ public class AttendanceController {
 	@RequestMapping(path = "/update", params = "complete", method = RequestMethod.POST)
 	public String complete(AttendanceForm attendanceForm, BindingResult result, Model model)
 			throws ParseException {
-		// 時・分を時刻形式に変換
-		studentAttendanceService.formatConversion(attendanceForm);
-		// 入力チェック
+		// 濱邊樹 - Task.27
+		// 勤怠情報更新時の入力チェック
 		studentAttendanceService.updateInputCheck(attendanceForm, result);
+
+		// エラーがなければ時・分を時刻形式に変換
+		if (result.hasErrors()) {
+		    model.addAttribute("attendanceForm", attendanceForm);
+		    return "attendance/update";
+		}
+		studentAttendanceService.formatConversion(attendanceForm);
 		if (result.hasErrors()) {
 			model.addAttribute("attendanceForm", attendanceForm);
 			return "attendance/update";

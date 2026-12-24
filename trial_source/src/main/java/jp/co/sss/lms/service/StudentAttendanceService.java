@@ -309,6 +309,7 @@ public class StudentAttendanceService {
 	/**
 	 * 時間と分を時刻形式に変換
 	 *
+	 * @author 濱邊樹 - Task.27
 	 * @param attendanceForm 勤怠フォーム
 	 */
 	public void formatConversion(AttendanceForm attendanceForm) {
@@ -340,6 +341,7 @@ public class StudentAttendanceService {
 	/**
 	 * 勤怠更新時の入力チェック
 	 *
+	 * @author 濱邊樹 - Task.27
 	 * @param attendanceForm 勤怠フォーム
 	 * @param bindingResult 入力チェック結果
 	 */
@@ -369,24 +371,38 @@ public class StudentAttendanceService {
 	                    null);
 	        }
 
-	        // 出勤時間の時・分チェック
-	        if ((startHour == null && startMinute != null)
-	                || (startHour != null && startMinute == null)) {
-	            bindingResult.rejectValue(
-	                    fieldPrefix + "trainingStartTimeHour",
-	                    Constants.INPUT_INVALID,
-	                    new String[] { "出勤時間" },
-	                    null);
+	     // 出勤時間の入力チェック（時・分の片方だけ入力されている場合）
+	        if ((startHour == null) != (startMinute == null)) {
+	            if (startHour == null) {
+	                bindingResult.rejectValue(
+	                        fieldPrefix + "trainingStartTimeHour",
+	                        Constants.INPUT_INVALID,
+	                        new String[] { "出勤時間" },
+	                        null);
+	            } else {
+	                bindingResult.rejectValue(
+	                        fieldPrefix + "trainingStartTimeMinute",
+	                        Constants.INPUT_INVALID,
+	                        new String[] { "出勤時間" },
+	                        null);
+	            }
 	        }
 
-	        // 退勤時間の時・分チェック
-	        if ((endHour == null && endMinute != null)
-	                || (endHour != null && endMinute == null)) {
-	            bindingResult.rejectValue(
-	                    fieldPrefix + "trainingEndTimeHour",
-	                    Constants.INPUT_INVALID,
-	                    new String[] { "退勤時間" },
-	                    null);
+	        // 退勤時間の入力チェック（時・分の片方だけ入力されている場合）
+	        if ((endHour == null) != (endMinute == null)) {
+	            if (endHour == null) {
+	                bindingResult.rejectValue(
+	                        fieldPrefix + "trainingEndTimeHour",
+	                        Constants.INPUT_INVALID,
+	                        new String[] { "退勤時間" },
+	                        null);
+	            } else {
+	                bindingResult.rejectValue(
+	                        fieldPrefix + "trainingEndTimeMinute",
+	                        Constants.INPUT_INVALID,
+	                        new String[] { "退勤時間" },
+	                        null);
+	            }
 	        }
 
 	        // 出勤・退勤時間が両方入力されているか判定
@@ -444,7 +460,10 @@ public class StudentAttendanceService {
 	    // 入力エラーがある場合、プルダウン用マップを再設定
 	    if (bindingResult.hasErrors()) {
 	        attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+	     // 濱邊樹 - Task.27
+	     // 時間プルダウンの設定
 	        attendanceForm.setHourMap(attendanceUtil.getHourMap());
+		 // 分プルダウンの設定
 	        attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
 	    }
 	}
@@ -474,6 +493,7 @@ public class StudentAttendanceService {
 					.setTrainingDate(dateUtil.parse(dailyAttendanceForm.getTrainingDate()));
 			tStudentAttendance.setLmsUserId(lmsUserId);
 			tStudentAttendance.setAccountId(loginUserDto.getAccountId());
+		    // 濱邊樹 - Task.27
 			// 出勤・退勤時刻
 			String startTimeValue = dailyAttendanceForm.getTrainingStartTime();
 			String endTimeValue = dailyAttendanceForm.getTrainingEndTime();
