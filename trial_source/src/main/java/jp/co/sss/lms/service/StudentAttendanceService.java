@@ -308,7 +308,7 @@ public class StudentAttendanceService {
 	
 	/**
 	 * 時間と分を時刻形式に変換
-	 *
+	 * @author 濱邊樹 - Task.26
 	 * @author 濱邊樹 - Task.27
 	 * @param attendanceForm 勤怠フォーム
 	 */
@@ -460,8 +460,9 @@ public class StudentAttendanceService {
 	    // 入力エラーがある場合、プルダウン用マップを再設定
 	    if (bindingResult.hasErrors()) {
 	        attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+	     // 濱邊樹 - Task.26
 	     // 濱邊樹 - Task.27
-	     // 時間プルダウンの設定
+	        // 時間プルダウンの設定
 	        attendanceForm.setHourMap(attendanceUtil.getHourMap());
 		 // 分プルダウンの設定
 	        attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
@@ -493,7 +494,8 @@ public class StudentAttendanceService {
 					.setTrainingDate(dateUtil.parse(dailyAttendanceForm.getTrainingDate()));
 			tStudentAttendance.setLmsUserId(lmsUserId);
 			tStudentAttendance.setAccountId(loginUserDto.getAccountId());
-		    // 濱邊樹 - Task.27
+		    // 濱邊樹 - Task.26
+			// 濱邊樹 - Task.27
 			// 出勤・退勤時刻
 			String startTimeValue = dailyAttendanceForm.getTrainingStartTime();
 			String endTimeValue = dailyAttendanceForm.getTrainingEndTime();
